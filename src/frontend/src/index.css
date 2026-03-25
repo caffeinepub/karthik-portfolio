@@ -1,0 +1,170 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Brand tokens (OKLCH raw L C H) */
+    --teal: 0.73 0.12 192;
+    --teal-dark: 0.43 0.09 193;
+    --teal-light: 0.96 0.03 187;
+    --whatsapp: 0.75 0.18 155;
+
+    /* Semantic tokens */
+    --background: 0.99 0 0;
+    --foreground: 0.18 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0 0;
+    --primary: 0.73 0.12 192;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.96 0.03 187;
+    --secondary-foreground: 0.43 0.09 193;
+    --muted: 0.96 0.03 187;
+    --muted-foreground: 0.55 0.02 264;
+    --accent: 0.96 0.03 187;
+    --accent-foreground: 0.43 0.09 193;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.94 0.02 193;
+    --input: 0.94 0.02 193;
+    --ring: 0.73 0.12 192;
+    --chart-1: 0.73 0.12 192;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.73 0.12 192;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.96 0.03 187;
+    --sidebar-accent-foreground: 0.43 0.09 193;
+    --sidebar-border: 0.94 0.02 193;
+    --sidebar-ring: 0.73 0.12 192;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .text-teal {
+    color: oklch(var(--teal));
+  }
+
+  .bg-teal {
+    background-color: oklch(var(--teal));
+  }
+
+  .bg-teal-dark {
+    background-color: oklch(var(--teal-dark));
+  }
+
+  .bg-teal-light {
+    background-color: oklch(var(--teal-light));
+  }
+
+  .border-teal {
+    border-color: oklch(var(--teal));
+  }
+
+  .teal-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--teal-light)) 0%,
+      oklch(0.92 0.05 192) 100%
+    );
+  }
+
+  .teal-text-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--teal)) 0%,
+      oklch(var(--teal-dark)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(var(--border));
+    box-shadow: 0 4px 24px oklch(var(--teal) / 0.08);
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .float-particle {
+    position: absolute;
+    border-radius: 50%;
+    background: oklch(var(--teal) / 0.15);
+    animation: float-up 8s infinite ease-in-out;
+  }
+
+  @keyframes float-up {
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translateY(-40px) scale(1.1);
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes ring-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 oklch(var(--teal) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 16px oklch(var(--teal) / 0);
+    }
+  }
+
+  .ring-pulse {
+    animation: ring-pulse 3s infinite;
+  }
+
+  @keyframes scroll-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(6px);
+    }
+  }
+
+  .scroll-bounce {
+    animation: scroll-bounce 1.5s infinite;
+  }
+}
